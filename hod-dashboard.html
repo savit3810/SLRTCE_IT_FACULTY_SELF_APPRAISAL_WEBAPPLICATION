@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HOD Dashboard - Self-Appraisal System</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .navbar-user {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-logout {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid white;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-logout:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tab {
+            padding: 12px 25px;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .submissions-table {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-right: 8px;
+        }
+
+        .btn-view {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-approve {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-reject {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-submitted {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 900px;
+            width: 90%;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .close {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .faculty-details {
+            margin-bottom: 30px;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            padding: 10px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .detail-value {
+            color: #6b7280;
+        }
+
+        .score-section {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .score-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .score-item h4 {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .score-item .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .action-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: inherit;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">HOD Dashboard - Faculty Appraisal</div>
+        <div class="navbar-user">
+            <span id="hodName">Loading...</span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h1>Head of Department Dashboard</h1>
+            <p>Review and approve faculty self-appraisal submissions</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-cards">
+            <div class="stat-card">
+                <h3>Total Submissions</h3>
+                <div class="stat-value" id="totalSubmissions">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Review</h3>
+                <div class="stat-value" id="pendingReview">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Approved</h3>
+                <div class="stat-value" id="approvedCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Rejected</h3>
+                <div class="stat-value" id="rejectedCount">0</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('submissions')">Faculty Submissions</button>
+            <button class="tab" onclick="switchTab('myform')">My Appraisal Form</button>
+            <button class="tab" onclick="switchTab('analytics')">Department Analytics</button>
+        </div>
+
+        <!-- Tab: Submissions -->
+        <div id="tab-submissions" class="tab-content active">
+            <div class="submissions-table">
+                <h2 style="margin-bottom: 20px;">Faculty Submissions</h2>
+                <table id="submissionsTable">
+                    <thead>
+                        <tr>
+                            <th>Faculty Name</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Total Score</th>
+                            <th>Submitted On</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="submissionsBody">
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 40px;">Loading submissions...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab: My Form -->
+        <div id="tab-myform" class="tab-content">
+            <div class="submissions-table">
+                <h2>My Self-Appraisal Form</h2>
+                <p style="color: #6b7280; margin: 15px 0;">As HOD, you can also fill and submit your own appraisal form.</p>
+                <button class="btn btn-view" onclick="window.location.href='faculty-dashboard.html'">
+                    Go to My Form
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab: Analytics -->
+        <div id="tab-analytics" class="tab-content">
+            <div class="submissions-table">
+                <h2 style="margin-bottom: 20px;">Department Performance Analytics</h2>
+                <canvas id="analyticsChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Faculty Details Modal -->
+    <div id="modalViewFaculty" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Faculty Appraisal Details</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+
+            <div class="faculty-details" id="facultyDetails">
+                <!-- Details will be populated by JavaScript -->
+            </div>
+
+            <div class="score-section">
+                <h3>Performance Scores</h3>
+                <div class="score-grid" id="scoreGrid">
+                    <!-- Scores will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="action-section">
+                <h3>Review Actions</h3>
+                <div class="form-group">
+                    <label>Rejection Reason (if applicable):</label>
+                    <textarea id="rejectionReason" rows="4" placeholder="Provide reason for rejection..."></textarea>
+                </div>
+                <button class="btn btn-approve" onclick="approveFaculty()">✓ Approve</button>
+                <button class="btn btn-reject" onclick="rejectFaculty()">✗ Reject</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';  // Backend API base URL
+        let authToken = null;
+        let currentFacultyId = null;
+        let facultySubmissions = [];
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            const userData = JSON.parse(localStorage.getItem('facultyUser') || 'null');
+            if (!userData || !userData.token || userData.role !== 'hod') {
+                alert('Access denied. HOD login required.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            authToken = userData.token;
+            document.getElementById('hodName').textContent = userData.name;
+
+            await loadSubmissions();
+        });
+
+        async function loadSubmissions() {
+            try {
+                const response = await fetch(`${API_BASE}/hod/faculty-submissions`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (!response.ok) throw new Error('Failed to load submissions');
+
+                const data = await response.json();
+                facultySubmissions = data.faculty;
+
+                renderSubmissions();
+                updateStatistics();
+            } catch (error) {
+                console.error('Error loading submissions:', error);
+                document.getElementById('submissionsBody').innerHTML =
+                    '<tr><td colspan="7" style="text-align: center; color: #ef4444;">Error loading submissions</td></tr>';
+            }
+        }
+
+        function renderSubmissions() {
+            const tbody = document.getElementById('submissionsBody');
+
+            if (facultySubmissions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px;">No submissions yet</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = facultySubmissions.map(faculty => `
+                <tr>
+                    <td>${faculty.partA.facultyName}</td>
+                    <td>${faculty.partA.department}</td>
+                    <td>${faculty.partA.designation}</td>
+                    <td><strong>${faculty.scores.total || 0}/300</strong></td>
+                    <td>${new Date(faculty.submittedAt).toLocaleDateString()}</td>
+                    <td><span class="status-badge status-${faculty.status}">${faculty.status}</span></td>
+                    <td>
+                        <button class="btn btn-view" onclick="viewFacultyDetails('${faculty._id}')">View</button>
+                        ${faculty.status === 'submitted' ? `
+                            <button class="btn btn-approve" onclick="quickApprove('${faculty._id}')">Approve</button>
+                        ` : ''}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateStatistics() {
+            const total = facultySubmissions.length;
+            const pending = facultySubmissions.filter(f => f.status === 'submitted').length;
+            const approved = facultySubmissions.filter(f => f.status === 'approved').length;
+            const rejected = facultySubmissions.filter(f => f.status === 'rejected').length;
+
+            document.getElementById('totalSubmissions').textContent = total;
+            document.getElementById('pendingReview').textContent = pending;
+            document.getElementById('approvedCount').textContent = approved;
+            document.getElementById('rejectedCount').textContent = rejected;
+        }
+
+        function viewFacultyDetails(facultyId) {
+            currentFacultyId = facultyId;
+            const faculty = facultySubmissions.find(f => f._id === facultyId);
+
+            if (!faculty) return;
+
+            const detailsHtml = `
+                <div class="detail-row">
+                    <div class="detail-label">Faculty Name:</div>
+                    <div class="detail-value">${faculty.partA.facultyName}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Department:</div>
+                    <div class="detail-value">${faculty.partA.department}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Designation:</div>
+                    <div class="detail-value">${faculty.partA.designation}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Email:</div>
+                    <div class="detail-value">${faculty.email}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Total Experience:</div>
+                    <div class="detail-value">${faculty.partA.totalExperience} years</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Submitted On:</div>
+                    <div class="detail-value">${new Date(faculty.submittedAt).toLocaleString()}</div>
+                </div>
+            `;
+
+            const scoresHtml = `
+                <div class="score-item">
+                    <h4>Departmental</h4>
+                    <div class="value">${faculty.scores.departmental}/100</div>
+                </div>
+                <div class="score-item">
+                    <h4>Institutional</h4>
+                    <div class="value">${faculty.scores.institutional}/100</div>
+                </div>
+                <div class="score-item">
+                    <h4>Research</h4>
+                    <div class="value">${faculty.scores.research}/100</div>
+                </div>
+                <div class="score-item">
+                    <h4>Total</h4>
+                    <div class="value">${faculty.scores.total}/300</div>
+                </div>
+            `;
+
+            document.getElementById('facultyDetails').innerHTML = detailsHtml;
+            document.getElementById('scoreGrid').innerHTML = scoresHtml;
+            document.getElementById('modalViewFaculty').style.display = 'block';
+        }
+
+        async function quickApprove(facultyId) {
+            if (!confirm('Are you sure you want to approve this submission?')) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/hod/approve-form/${facultyId}`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (response.ok) {
+                    alert('Form approved successfully!');
+                    await loadSubmissions();
+                } else {
+                    alert('Failed to approve form');
+                }
+            } catch (error) {
+                alert('Error approving form');
+            }
+        }
+
+        async function approveFaculty() {
+            if (!currentFacultyId) return;
+            await quickApprove(currentFacultyId);
+            closeModal();
+        }
+
+        async function rejectFaculty() {
+            if (!currentFacultyId) return;
+
+            const reason = document.getElementById('rejectionReason').value.trim();
+            if (!reason) {
+                alert('Please provide a reason for rejection');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/hod/reject-form/${currentFacultyId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ reason })
+                });
+
+                if (response.ok) {
+                    alert('Form rejected successfully!');
+                    await loadSubmissions();
+                    closeModal();
+                } else {
+                    alert('Failed to reject form');
+                }
+            } catch (error) {
+                alert('Error rejecting form');
+            }
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+            event.target.classList.add('active');
+
+            if (tabName === 'analytics') {
+                renderAnalytics();
+            }
+        }
+
+        function renderAnalytics() {
+            const ctx = document.getElementById('analyticsChart').getContext('2d');
+
+            const scores = facultySubmissions.map(f => f.scores.total || 0);
+            const names = facultySubmissions.map(f => f.partA.facultyName.split(' ').slice(-1));
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: names,
+                    datasets: [{
+                        label: 'Total Score',
+                        data: scores,
+                        backgroundColor: '#667eea',
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true, max: 300 }
+                    },
+                    plugins: {
+                        title: { display: true, text: 'Faculty Performance Comparison' }
+                    }
+                }
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('modalViewFaculty').style.display = 'none';
+            document.getElementById('rejectionReason').value = '';
+            currentFacultyId = null;
+        }
+
+        function logout() {
+            localStorage.removeItem('facultyUser');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

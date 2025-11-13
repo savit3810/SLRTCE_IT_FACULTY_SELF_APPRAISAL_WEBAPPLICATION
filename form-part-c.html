@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Part C - Institutional Responsibilities</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            margin: 10px 0;
+        }
+
+        .max-score-display {
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 10px;
+            background: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .weightage-box {
+            background: #f9fafb;
+            border: 1px solid #000;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .weightage-box h4 {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .weightage-box ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .form-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .form-table th,
+        .form-table td {
+            border: 1px solid #000;
+            padding: 10px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .form-table th {
+            background: #e5e7eb;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .form-table input[type="text"],
+        .form-table input[type="number"],
+        .form-table input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .signature-box {
+            min-height: 50px;
+            border: 1px dashed #999;
+            padding: 5px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .btn-add {
+            background: #10b981;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .btn-remove {
+            background: #ef4444;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary { background: #3b82f6; color: white; }
+        .btn-secondary { background: #6b7280; color: white; }
+
+        .alert {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .file-info {
+            font-size: 0.8rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; }
+            .btn-container, .btn-add, .btn-remove { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>PART C</h1>
+            <p><strong>Methodology for College Teachers for calculating Academic/Research Score A.Y.2024-2025</strong></p>
+            <p style="font-size: 0.85rem; margin-top: 5px;">
+                The activities mentioned in the criterion are indicative. Principal / Director / HOD may add or 
+                remove some of the activities at the department and institute level as per the requirements of the institute.
+            </p>
+        </div>
+
+        <div id="alertBox" class="alert"></div>
+
+        <div class="max-score-display">
+            Institutional Responsibilities - Max Score: 100
+        </div>
+
+        <form id="formPartC">
+            <h3 style="margin: 20px 0 10px 0;">a. Institutional Responsibilities</h3>
+
+            <div class="weightage-box">
+                <h4>* Weightage and Rubrics:</h4>
+                <ul>
+                    <li>25 per responsibility</li>
+                </ul>
+            </div>
+
+            <table class="form-table">
+                <thead>
+                    <tr>
+                        <th style="width: 6%;">Sr. No</th>
+                        <th style="width: 22%;">Academic /Institutional /Research Activities</th>
+                        <th style="width: 7%;">Count of Activity</th>
+                        <th style="width: 15%;">Details of Activity</th>
+                        <th style="width: 8%;">Score obtained</th>
+                        <th style="width: 8%;">Max score</th>
+                        <th style="width: 12%;">Upload Proof</th>
+                        <th style="width: 12%;">Verified and signed</th>
+                        <th style="width: 10%;">Signature</th>
+                        <th style="width: 5%;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="responsibilitiesBody">
+                    <!-- Dynamic rows will be added here -->
+                </tbody>
+            </table>
+
+            <button type="button" class="btn-add" onclick="addResponsibilityRow()">+ Add Row</button>
+
+            <h3 style="margin: 30px 0 10px 0;">b. IQAC members / Institutional Committee Convener</h3>
+
+            <div class="weightage-box">
+                <h4>* Weightage and Rubrics:</h4>
+                <ul>
+                    <li>10 per responsibility</li>
+                </ul>
+            </div>
+
+            <table class="form-table">
+                <thead>
+                    <tr>
+                        <th style="width: 6%;">Sr. No</th>
+                        <th style="width: 24%;">Activity</th>
+                        <th style="width: 7%;">Count of Activity</th>
+                        <th style="width: 15%;">Details</th>
+                        <th style="width: 8%;">Score</th>
+                        <th style="width: 8%;">Max Score</th>
+                        <th style="width: 10%;">Upload Proof</th>
+                        <th style="width: 12%;">Verified and signed</th>
+                        <th style="width: 10%;">Signature</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align: center;">b</td>
+                        <td><strong>IQAC members/ Institutional Committee Convener/Criteria In charges for NAAC / NBA/CDC members</strong></td>
+                        <td><input type="number" id="iqac_count" value="01" min="0" style="text-align: center; width: 60px;"></td>
+                        <td><input type="text" id="iqac_details" placeholder="Enter details"></td>
+                        <td><input type="number" id="iqac_score" min="0" max="20" placeholder="0" style="text-align: center;" onchange="calculateScore()"></td>
+                        <td style="text-align: center;">20</td>
+                        <td><input type="file" id="iqac_proof" accept=".pdf,.jpg,.png"><div class="file-info">(Optional)</div></td>
+                        <td><div class="signature-box">IQAC Coordinator</div></td>
+                        <td><div class="signature-box"></div></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin: 30px 0 10px 0;">c. Institutional Committee members other than convener</h3>
+
+            <div class="weightage-box">
+                <h4>* Weightage and Rubrics:</h4>
+                <ul>
+                    <li>5 per responsibility</li>
+                </ul>
+            </div>
+
+            <table class="form-table">
+                <thead>
+                    <tr>
+                        <th style="width: 6%;">Sr. No</th>
+                        <th style="width: 24%;">Activity</th>
+                        <th style="width: 7%;">Count of Activity</th>
+                        <th style="width: 15%;">Details</th>
+                        <th style="width: 8%;">Score</th>
+                        <th style="width: 8%;">Max Score</th>
+                        <th style="width: 10%;">Upload Proof</th>
+                        <th style="width: 12%;">Verified and signed</th>
+                        <th style="width: 10%;">Signature</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align: center;">c</td>
+                        <td><strong>Institutional Committee members other than convener</strong></td>
+                        <td><input type="text" id="committee_count" placeholder="Internal Audit" style="text-align: center;"></td>
+                        <td><input type="text" id="committee_details" placeholder="done for civil and FE"></td>
+                        <td><input type="number" id="committee_score" min="0" max="10" placeholder="5+5=10" style="text-align: center;" onchange="calculateScore()"></td>
+                        <td style="text-align: center;">10</td>
+                        <td><input type="file" id="committee_proof" accept=".pdf,.jpg,.png"><div class="file-info">(Optional)</div></td>
+                        <td><div class="signature-box">Institutional Committee Convener</div></td>
+                        <td><div class="signature-box"></div></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin: 30px 0 10px 0;">d. Examination and evaluation duties assigned by the college / university</h3>
+
+            <div class="weightage-box">
+                <h4>* Weightage and Rubrics:</h4>
+                <ul>
+                    <li>10 for 100%</li>
+                    <li>5 for Below 100%</li>
+                </ul>
+            </div>
+
+            <table class="form-table">
+                <thead>
+                    <tr>
+                        <th style="width: 6%;">Sr. No</th>
+                        <th style="width: 24%;">Activity</th>
+                        <th style="width: 7%;">Count of Activity</th>
+                        <th style="width: 15%;">Details</th>
+                        <th style="width: 8%;">Score</th>
+                        <th style="width: 8%;">Max Score</th>
+                        <th style="width: 10%;">Upload Proof</th>
+                        <th style="width: 12%;">Verified and signed</th>
+                        <th style="width: 10%;">Signature</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align: center;">d</td>
+                        <td><strong>Examination and evaluation duties assigned by the college / university</strong></td>
+                        <td><input type="text" id="exam_count" placeholder="DMBI,CSL" style="text-align: center;"></td>
+                        <td><input type="text" id="exam_details" placeholder="DMMM, Honor/Minor, Worked as Chief Conductor"></td>
+                        <td><input type="number" id="exam_score" min="0" max="10" placeholder="10" style="text-align: center;" onchange="calculateScore()"></td>
+                        <td style="text-align: center;">10</td>
+                        <td><input type="file" id="exam_proof" accept=".pdf,.jpg,.png"><div class="file-info">(Optional)</div></td>
+                        <td><div class="signature-box">Exam In charge</div></td>
+                        <td><div class="signature-box"></div></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin: 30px 0 10px 0;">e. Member of BOS / Syllabus Committee</h3>
+
+            <div class="weightage-box">
+                <h4>* Weightage and Rubrics:</h4>
+                <ul>
+                    <li>10 per Responsibility</li>
+                </ul>
+            </div>
+
+            <table class="form-table">
+                <thead>
+                    <tr>
+                        <th style="width: 6%;">Sr. No</th>
+                        <th style="width: 24%;">Activity</th>
+                        <th style="width: 7%;">Count of Activity</th>
+                        <th style="width: 15%;">Details</th>
+                        <th style="width: 8%;">Score</th>
+                        <th style="width: 8%;">Max Score</th>
+                        <th style="width: 10%;">Upload Proof</th>
+                        <th style="width: 12%;">Verified and signed</th>
+                        <th style="width: 10%;">Signature</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align: center;">e</td>
+                        <td><strong>Member of BOS / Syllabus Committee / Paper Setter / LIC Committee Member / other University Level Committee Member</strong></td>
+                        <td><input type="number" id="bos_count" value="01" min="0" style="text-align: center; width: 60px;"></td>
+                        <td><input type="text" id="bos_details" placeholder="Enter details"></td>
+                        <td><input type="number" id="bos_score" min="0" max="10" placeholder="10" style="text-align: center;" onchange="calculateScore()"></td>
+                        <td style="text-align: center;">10</td>
+                        <td><input type="file" id="bos_proof" accept=".pdf,.jpg,.png"><div class="file-info">(Optional)</div></td>
+                        <td><div class="signature-box">Exam In charge / Principal</div></td>
+                        <td><div class="signature-box"></div></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="btn-container">
+                <button type="submit" class="btn btn-primary">Save Part C</button>
+                <button type="button" class="btn btn-secondary" onclick="window.print()">Print Form</button>
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='faculty-dashboard.html'">Back to Dashboard</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        let authToken = null;
+        let rowCounter = 0;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const userData = JSON.parse(localStorage.getItem('facultyUser') || 'null');
+            if (!userData || !userData.token) {
+                alert('Please login first');
+                window.location.href = '/login.html';
+                return;
+            }
+            authToken = userData.token;
+            loadExistingData();
+        });
+
+        function addResponsibilityRow() {
+            rowCounter++;
+            const tbody = document.getElementById('responsibilitiesBody');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td style="text-align: center;">${String.fromCharCode(96 + rowCounter)}</td>
+                <td><input type="text" data-row="${rowCounter}" data-field="activity" placeholder="Enter activity name"></td>
+                <td><input type="number" data-row="${rowCounter}" data-field="count" value="01" min="0" style="text-align: center; width: 60px;"></td>
+                <td><input type="text" data-row="${rowCounter}" data-field="details" placeholder="Enter details"></td>
+                <td><input type="number" data-row="${rowCounter}" data-field="score" min="0" max="50" placeholder="0" style="text-align: center;" onchange="calculateScore()"></td>
+                <td style="text-align: center;">50</td>
+                <td><input type="file" data-row="${rowCounter}" accept=".pdf,.jpg,.png"><div class="file-info">(Optional)</div></td>
+                <td><div class="signature-box">Principal / Management</div></td>
+                <td><div class="signature-box"></div></td>
+                <td style="text-align: center;"><button type="button" class="btn-remove" onclick="removeRow(this)">×</button></td>
+            `;
+            tbody.appendChild(row);
+        }
+
+        function removeRow(button) {
+            button.closest('tr').remove();
+            calculateScore();
+        }
+
+        function calculateScore() {
+            let totalScore = 0;
+
+            const inputs = document.querySelectorAll('#responsibilitiesBody input[data-field="score"]');
+            inputs.forEach(input => {
+                totalScore += parseInt(input.value) || 0;
+            });
+
+            totalScore += parseInt(document.getElementById('iqac_score').value) || 0;
+            totalScore += parseInt(document.getElementById('committee_score').value) || 0;
+            totalScore += parseInt(document.getElementById('exam_score').value) || 0;
+            totalScore += parseInt(document.getElementById('bos_score').value) || 0;
+
+            totalScore = Math.min(totalScore, 100);
+            return totalScore;
+        }
+
+        async function loadExistingData() {
+            try {
+                const response = await fetch(`${API_BASE}/user/me`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (!response.ok) throw new Error('Failed to load data');
+
+                const data = await response.json();
+                const partC = data.user.partC || {};
+
+                if (partC.responsibilities && partC.responsibilities.length > 0) {
+                    partC.responsibilities.forEach(() => {
+                        addResponsibilityRow();
+                    });
+
+                    partC.responsibilities.forEach((resp, index) => {
+                        const inputs = document.querySelectorAll(`input[data-row="${index + 1}"]`);
+                        inputs.forEach(input => {
+                            const field = input.getAttribute('data-field');
+                            if (resp[field]) {
+                                input.value = resp[field];
+                            }
+                        });
+                    });
+                }
+
+                if (partC.fixedActivities) {
+                    const fa = partC.fixedActivities;
+                    if (fa.iqac) {
+                        document.getElementById('iqac_count').value = fa.iqac.count || '01';
+                        document.getElementById('iqac_details').value = fa.iqac.details || '';
+                        document.getElementById('iqac_score').value = fa.iqac.score || 0;
+                    }
+                    if (fa.committee) {
+                        document.getElementById('committee_count').value = fa.committee.count || '';
+                        document.getElementById('committee_details').value = fa.committee.details || '';
+                        document.getElementById('committee_score').value = fa.committee.score || 0;
+                    }
+                    if (fa.exam) {
+                        document.getElementById('exam_count').value = fa.exam.count || '';
+                        document.getElementById('exam_details').value = fa.exam.details || '';
+                        document.getElementById('exam_score').value = fa.exam.score || 0;
+                    }
+                    if (fa.bos) {
+                        document.getElementById('bos_count').value = fa.bos.count || '01';
+                        document.getElementById('bos_details').value = fa.bos.details || '';
+                        document.getElementById('bos_score').value = fa.bos.score || 0;
+                    }
+                }
+
+                calculateScore();
+            } catch (error) {
+                console.error('Error loading existing data:', error);
+            }
+        }
+
+        document.getElementById('formPartC').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const dynamicRows = [];
+            const rows = document.querySelectorAll('#responsibilitiesBody tr');
+            rows.forEach(row => {
+                const inputs = row.querySelectorAll('input[data-field]');
+                if (inputs.length > 0) {
+                    dynamicRows.push({
+                        activity: inputs[0].value,
+                        count: inputs[1].value,
+                        details: inputs[2].value,
+                        score: parseInt(inputs[3].value) || 0
+                    });
+                }
+            });
+
+            const formData = {
+                responsibilities: dynamicRows,
+                fixedActivities: {
+                    iqac: {
+                        count: document.getElementById('iqac_count').value,
+                        details: document.getElementById('iqac_details').value,
+                        score: parseInt(document.getElementById('iqac_score').value) || 0
+                    },
+                    committee: {
+                        count: document.getElementById('committee_count').value,
+                        details: document.getElementById('committee_details').value,
+                        score: parseInt(document.getElementById('committee_score').value) || 0
+                    },
+                    exam: {
+                        count: document.getElementById('exam_count').value,
+                        details: document.getElementById('exam_details').value,
+                        score: parseInt(document.getElementById('exam_score').value) || 0
+                    },
+                    bos: {
+                        count: document.getElementById('bos_count').value,
+                        details: document.getElementById('bos_details').value,
+                        score: parseInt(document.getElementById('bos_score').value) || 0
+                    }
+                },
+                totalScore: calculateScore()
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/forms/part-c`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert('Part C saved successfully! Score: ' + formData.totalScore + '/100', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'faculty-dashboard.html';
+                    }, 2000);
+                } else {
+                    showAlert(data.message || 'Failed to save Part C', 'error');
+                }
+            } catch (error) {
+                showAlert('Network error. Please ensure backend is running.', 'error');
+                console.error('Error:', error);
+            }
+        });
+
+        function showAlert(message, type) {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.textContent = message;
+            alertBox.className = `alert alert-${type}`;
+            alertBox.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (type === 'success') {
+                setTimeout(() => {
+                    alertBox.style.display = 'none';
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>

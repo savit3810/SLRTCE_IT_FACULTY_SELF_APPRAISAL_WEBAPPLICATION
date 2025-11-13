@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Part E - Other Academic Contributions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .weightage-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .weightage-box strong {
+            color: #667eea;
+        }
+
+        .rubrics {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .rubrics h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .rubrics ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #ddd;
+            background: white;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border: 1px solid #5568d3;
+        }
+
+        td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        input[type="file"] {
+            padding: 5px;
+            font-size: 14px;
+        }
+
+        .btn-add {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-remove {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-remove:hover {
+            background: #c82333;
+        }
+
+        .signature-cell {
+            min-width: 150px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .btn-save, .btn-submit {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-save {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #138496;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(23, 162, 184, 0.3);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .score-display {
+            background: #e7f3ff;
+            border: 2px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .score-display h3 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .score-display .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>PART E: Other Academic Contributions</h1>
+            <p>FDP / STTP / Workshop / Invited Lectures / Patents / Awards / Fellowships</p>
+            <p><strong>Maximum Score: 100 Points</strong></p>
+        </div>
+
+        <div id="alertBox" class="alert"></div>
+
+        <!-- Section 1: FDP/STTP/Workshops -->
+        <div class="section">
+            <div class="section-title">1. FDP / STTP / Workshop Attended (Max: 30 Points)</div>
+            
+            <div class="weightage-box">
+                <strong>Weightage:</strong> 2 weeks or more (20 points) | 1 week (10 points) | 3+ days (5 points)
+            </div>
+
+            <div class="rubrics">
+                <h4>Rubrics:</h4>
+                <ul>
+                    <li>Certificate must be provided</li>
+                    <li>Organized by AICTE/UGC/MHRD recognized institutes</li>
+                    <li>Duration calculated from start to end date</li>
+                </ul>
+            </div>
+
+            <div class="table-container">
+                <table id="fdpTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;">#</th>
+                            <th style="width: 15%;">Type</th>
+                            <th style="width: 20%;">Title</th>
+                            <th style="width: 10%;">Duration (Days)</th>
+                            <th style="width: 10%;">From Date</th>
+                            <th style="width: 10%;">To Date</th>
+                            <th style="width: 10%;">Score</th>
+                            <th style="width: 8%;">Verified</th>
+                            <th style="width: 8%;">Signature</th>
+                            <th style="width: 10%;">File Upload</th>
+                            <th style="width: 4%;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fdpTableBody">
+                        <!-- Rows will be added dynamically -->
+                    </tbody>
+                </table>
+                <button class="btn-add" onclick="addFDPRow()">+ Add FDP/STTP/Workshop</button>
+            </div>
+        </div>
+
+        <!-- Section 2: Invited Lectures -->
+        <div class="section">
+            <div class="section-title">2. Invited Lectures / Guest Lectures (Max: 10 Points)</div>
+            
+            <div class="weightage-box">
+                <strong>Weightage:</strong> 2 points per lecture (Maximum 5 lectures counted)
+            </div>
+
+            <div class="rubrics">
+                <h4>Rubrics:</h4>
+                <ul>
+                    <li>Must be at external institutes (not your own institution)</li>
+                    <li>Invitation letter or certificate required</li>
+                    <li>Technical/Academic topics only</li>
+                </ul>
+            </div>
+
+            <div class="table-container">
+                <table id="lecturesTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;">#</th>
+                            <th style="width: 20%;">Topic</th>
+                            <th style="width: 15%;">Institute</th>
+                            <th style="width: 10%;">Date</th>
+                            <th style="width: 10%;">Duration (hrs)</th>
+                            <th style="width: 10%;">Score</th>
+                            <th style="width: 8%;">Verified</th>
+                            <th style="width: 8%;">Signature</th>
+                            <th style="width: 10%;">File Upload</th>
+                            <th style="width: 4%;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lecturesTableBody">
+                        <!-- Rows will be added dynamically -->
+                    </tbody>
+                </table>
+                <button class="btn-add" onclick="addLectureRow()">+ Add Invited Lecture</button>
+            </div>
+        </div>
+
+        <!-- Section 3: Patents -->
+        <div class="section">
+            <div class="section-title">3. Patents Filed / Published / Granted (Max: 30 Points)</div>
+            
+            <div class="weightage-box">
+                <strong>Weightage:</strong> International Patent Granted (30 points) | National Patent Granted (20 points) | Patent Published (10 points) | Patent Filed (5 points)
+            </div>
+
+            <div class="rubrics">
+                <h4>Rubrics:</h4>
+                <ul>
+                    <li>Copy of patent certificate/application required</li>
+                    <li>Patent number must be provided</li>
+                    <li>Faculty must be inventor/co-inventor</li>
+                </ul>
+            </div>
+
+            <div class="table-container">
+                <table id="patentsTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;">#</th>
+                            <th style="width: 20%;">Patent Title</th>
+                            <th style="width: 12%;">Patent Number</th>
+                            <th style="width: 12%;">Type</th>
+                            <th style="width: 10%;">Status</th>
+                            <th style="width: 8%;">Date</th>
+                            <th style="width: 8%;">Score</th>
+                            <th style="width: 7%;">Verified</th>
+                            <th style="width: 7%;">Signature</th>
+                            <th style="width: 8%;">File Upload</th>
+                            <th style="width: 3%;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patentsTableBody">
+                        <!-- Rows will be added dynamically -->
+                    </tbody>
+                </table>
+                <button class="btn-add" onclick="addPatentRow()">+ Add Patent</button>
+            </div>
+        </div>
+
+        <!-- Section 4: Awards & Fellowships -->
+        <div class="section">
+            <div class="section-title">4. Awards / Fellowships / Recognition (Max: 30 Points)</div>
+            
+            <div class="weightage-box">
+                <strong>Weightage:</strong> International Award (30 points) | National Award (20 points) | State Award (15 points) | Institutional Award (10 points)
+            </div>
+
+            <div class="rubrics">
+                <h4>Rubrics:</h4>
+                <ul>
+                    <li>Award certificate required</li>
+                    <li>Must be from recognized organization</li>
+                    <li>Best Paper/Best Teacher/Research Excellence awards counted</li>
+                </ul>
+            </div>
+
+            <div class="table-container">
+                <table id="awardsTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;">#</th>
+                            <th style="width: 22%;">Award Title</th>
+                            <th style="width: 15%;">Awarding Body</th>
+                            <th style="width: 12%;">Level</th>
+                            <th style="width: 10%;">Date</th>
+                            <th style="width: 8%;">Score</th>
+                            <th style="width: 7%;">Verified</th>
+                            <th style="width: 7%;">Signature</th>
+                            <th style="width: 10%;">File Upload</th>
+                            <th style="width: 4%;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="awardsTableBody">
+                        <!-- Rows will be added dynamically -->
+                    </tbody>
+                </table>
+                <button class="btn-add" onclick="addAwardRow()">+ Add Award/Fellowship</button>
+            </div>
+        </div>
+
+        <!-- Score Display -->
+        <div class="score-display">
+            <h3>Total Part E Score</h3>
+            <div class="score"><span id="totalScore">0</span> / 100</div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn-save" onclick="saveDraft()">💾 Save as Draft</button>
+            <button class="btn-submit" onclick="submitForm()">📤 Submit Part E</button>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        let fdpCounter = 0;
+        let lectureCounter = 0;
+        let patentCounter = 0;
+        let awardCounter = 0;
+
+        // Add FDP Row
+        function addFDPRow() {
+            fdpCounter++;
+            const tbody = document.getElementById('fdpTableBody');
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td>${fdpCounter}</td>
+                <td>
+                    <select class="fdp-type" onchange="calculateScore()">
+                        <option value="">Select Type</option>
+                        <option value="FDP">FDP</option>
+                        <option value="STTP">STTP</option>
+                        <option value="Workshop">Workshop</option>
+                    </select>
+                </td>
+                <td><input type="text" placeholder="Title" class="fdp-title"></td>
+                <td><input type="number" placeholder="Days" class="fdp-duration" onchange="calculateScore()"></td>
+                <td><input type="date" class="fdp-from"></td>
+                <td><input type="date" class="fdp-to"></td>
+                <td><input type="number" readonly class="fdp-score" value="0"></td>
+                <td><input type="checkbox" class="fdp-verified"></td>
+                <td class="signature-cell"><input type="text" placeholder="Signature" class="fdp-signature"></td>
+                <td><input type="file" accept=".pdf,.jpg,.jpeg,.png" class="fdp-file"></td>
+                <td><button class="btn-remove" onclick="removeRow(this)">×</button></td>
+            `;
+        }
+
+        // Add Lecture Row
+        function addLectureRow() {
+            lectureCounter++;
+            const tbody = document.getElementById('lecturesTableBody');
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td>${lectureCounter}</td>
+                <td><input type="text" placeholder="Topic" class="lecture-topic"></td>
+                <td><input type="text" placeholder="Institute Name" class="lecture-institute"></td>
+                <td><input type="date" class="lecture-date"></td>
+                <td><input type="number" placeholder="Hours" class="lecture-duration"></td>
+                <td><input type="number" readonly class="lecture-score" value="2"></td>
+                <td><input type="checkbox" class="lecture-verified"></td>
+                <td class="signature-cell"><input type="text" placeholder="Signature" class="lecture-signature"></td>
+                <td><input type="file" accept=".pdf,.jpg,.jpeg,.png" class="lecture-file"></td>
+                <td><button class="btn-remove" onclick="removeRow(this)">×</button></td>
+            `;
+            calculateScore();
+        }
+
+        // Add Patent Row
+        function addPatentRow() {
+            patentCounter++;
+            const tbody = document.getElementById('patentsTableBody');
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td>${patentCounter}</td>
+                <td><input type="text" placeholder="Patent Title" class="patent-title"></td>
+                <td><input type="text" placeholder="Patent Number" class="patent-number"></td>
+                <td>
+                    <select class="patent-type" onchange="calculateScore()">
+                        <option value="">Select Type</option>
+                        <option value="International">International</option>
+                        <option value="National">National</option>
+                    </select>
+                </td>
+                <td>
+                    <select class="patent-status" onchange="calculateScore()">
+                        <option value="">Select Status</option>
+                        <option value="Granted">Granted</option>
+                        <option value="Published">Published</option>
+                        <option value="Filed">Filed</option>
+                    </select>
+                </td>
+                <td><input type="date" class="patent-date"></td>
+                <td><input type="number" readonly class="patent-score" value="0"></td>
+                <td><input type="checkbox" class="patent-verified"></td>
+                <td class="signature-cell"><input type="text" placeholder="Signature" class="patent-signature"></td>
+                <td><input type="file" accept=".pdf,.jpg,.jpeg,.png" class="patent-file"></td>
+                <td><button class="btn-remove" onclick="removeRow(this)">×</button></td>
+            `;
+        }
+
+        // Add Award Row
+        function addAwardRow() {
+            awardCounter++;
+            const tbody = document.getElementById('awardsTableBody');
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td>${awardCounter}</td>
+                <td><input type="text" placeholder="Award Title" class="award-title"></td>
+                <td><input type="text" placeholder="Awarding Body" class="award-body"></td>
+                <td>
+                    <select class="award-level" onchange="calculateScore()">
+                        <option value="">Select Level</option>
+                        <option value="International">International</option>
+                        <option value="National">National</option>
+                        <option value="State">State</option>
+                        <option value="Institutional">Institutional</option>
+                    </select>
+                </td>
+                <td><input type="date" class="award-date"></td>
+                <td><input type="number" readonly class="award-score" value="0"></td>
+                <td><input type="checkbox" class="award-verified"></td>
+                <td class="signature-cell"><input type="text" placeholder="Signature" class="award-signature"></td>
+                <td><input type="file" accept=".pdf,.jpg,.jpeg,.png" class="award-file"></td>
+                <td><button class="btn-remove" onclick="removeRow(this)">×</button></td>
+            `;
+        }
+
+        // Remove Row
+        function removeRow(button) {
+            const row = button.parentElement.parentElement;
+            row.remove();
+            calculateScore();
+        }
+
+        // Calculate Score
+        function calculateScore() {
+            let total = 0;
+
+            // FDP Score
+            const fdpDurations = document.querySelectorAll('.fdp-duration');
+            const fdpScores = document.querySelectorAll('.fdp-score');
+            let fdpTotal = 0;
+            fdpDurations.forEach((input, index) => {
+                const days = parseInt(input.value) || 0;
+                let score = 0;
+                if (days >= 14) score = 20;
+                else if (days >= 7) score = 10;
+                else if (days >= 3) score = 5;
+                fdpScores[index].value = score;
+                fdpTotal += score;
+            });
+            total += Math.min(fdpTotal, 30);
+
+            // Lectures Score
+            const lectureScores = document.querySelectorAll('.lecture-score');
+            let lectureTotal = lectureScores.length * 2;
+            total += Math.min(lectureTotal, 10);
+
+            // Patents Score
+            const patentTypes = document.querySelectorAll('.patent-type');
+            const patentStatuses = document.querySelectorAll('.patent-status');
+            const patentScores = document.querySelectorAll('.patent-score');
+            let patentTotal = 0;
+            patentTypes.forEach((select, index) => {
+                const type = select.value;
+                const status = patentStatuses[index].value;
+                let score = 0;
+                if (status === 'Granted') {
+                    score = type === 'International' ? 30 : 20;
+                } else if (status === 'Published') {
+                    score = 10;
+                } else if (status === 'Filed') {
+                    score = 5;
+                }
+                patentScores[index].value = score;
+                patentTotal += score;
+            });
+            total += Math.min(patentTotal, 30);
+
+            // Awards Score
+            const awardLevels = document.querySelectorAll('.award-level');
+            const awardScores = document.querySelectorAll('.award-score');
+            let awardTotal = 0;
+            awardLevels.forEach((select, index) => {
+                const level = select.value;
+                let score = 0;
+                if (level === 'International') score = 30;
+                else if (level === 'National') score = 20;
+                else if (level === 'State') score = 15;
+                else if (level === 'Institutional') score = 10;
+                awardScores[index].value = score;
+                awardTotal += score;
+            });
+            total += Math.min(awardTotal, 30);
+
+            document.getElementById('totalScore').textContent = Math.min(total, 100);
+        }
+
+        function getAuthToken() {
+            // Align with the rest of your app (facultyUser in localStorage)
+            const userData = JSON.parse(localStorage.getItem('facultyUser') || 'null');
+            return userData?.token || '';
+        }
+
+        // Save Draft
+        async function saveDraft() {
+            const data = collectFormData();
+            data.totalScore = parseInt(document.getElementById('totalScore').textContent);
+
+            try {
+                const response = await fetch(`${API_BASE}/forms/part-e`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${getAuthToken()}`
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    showAlert('Part E saved successfully!', 'success');
+                } else {
+                    showAlert('Error saving form', 'error');
+                }
+            } catch (error) {
+                showAlert('Network error', 'error');
+            }
+        }
+
+        // Submit Form
+        async function submitForm() {
+            if (confirm('Are you sure you want to submit Part E? You cannot edit after submission.')) {
+                await saveDraft();
+                window.location.href = 'form-part-f.html';
+            }
+        }
+
+        // Collect Form Data
+        function collectFormData() {
+            const data = {
+                fdpSttpWorkshops: [],
+                invitedLectures: [],
+                patents: [],
+                awards: []
+            };
+
+            // Collect FDP data
+            const fdpRows = document.querySelectorAll('#fdpTableBody tr');
+            fdpRows.forEach(row => {
+                data.fdpSttpWorkshops.push({
+                    type: row.querySelector('.fdp-type').value,
+                    title: row.querySelector('.fdp-title').value,
+                    duration: row.querySelector('.fdp-duration').value,
+                    fromDate: row.querySelector('.fdp-from').value,
+                    toDate: row.querySelector('.fdp-to').value,
+                    score: row.querySelector('.fdp-score').value,
+                    verified: row.querySelector('.fdp-verified').checked,
+                    signature: row.querySelector('.fdp-signature').value
+                });
+            });
+
+            // Collect Lectures data
+            const lectureRows = document.querySelectorAll('#lecturesTableBody tr');
+            lectureRows.forEach(row => {
+                data.invitedLectures.push({
+                    topic: row.querySelector('.lecture-topic').value,
+                    institute: row.querySelector('.lecture-institute').value,
+                    date: row.querySelector('.lecture-date').value,
+                    duration: row.querySelector('.lecture-duration').value,
+                    score: row.querySelector('.lecture-score').value,
+                    verified: row.querySelector('.lecture-verified').checked,
+                    signature: row.querySelector('.lecture-signature').value
+                });
+            });
+
+            // Collect Patents data
+            const patentRows = document.querySelectorAll('#patentsTableBody tr');
+            patentRows.forEach(row => {
+                data.patents.push({
+                    title: row.querySelector('.patent-title').value,
+                    number: row.querySelector('.patent-number').value,
+                    type: row.querySelector('.patent-type').value,
+                    status: row.querySelector('.patent-status').value,
+                    date: row.querySelector('.patent-date').value,
+                    score: row.querySelector('.patent-score').value,
+                    verified: row.querySelector('.patent-verified').checked,
+                    signature: row.querySelector('.patent-signature').value
+                });
+            });
+
+            // Collect Awards data
+            const awardRows = document.querySelectorAll('#awardsTableBody tr');
+            awardRows.forEach(row => {
+                data.awards.push({
+                    title: row.querySelector('.award-title').value,
+                    body: row.querySelector('.award-body').value,
+                    level: row.querySelector('.award-level').value,
+                    date: row.querySelector('.award-date').value,
+                    score: row.querySelector('.award-score').value,
+                    verified: row.querySelector('.award-verified').checked,
+                    signature: row.querySelector('.award-signature').value
+                });
+            });
+
+            return data;
+        }
+
+        // Show Alert
+        function showAlert(message, type) {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.textContent = message;
+            alertBox.className = `alert alert-${type}`;
+            alertBox.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => {
+                alertBox.style.display = 'none';
+            }, 3000);
+        }
+
+        // Add one row of each type on load
+        window.onload = function() {
+            addFDPRow();
+            addLectureRow();
+            addPatentRow();
+            addAwardRow();
+        };
+    </script>
+</body>
+</html>

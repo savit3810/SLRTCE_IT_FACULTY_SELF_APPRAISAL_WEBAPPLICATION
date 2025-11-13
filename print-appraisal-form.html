@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Faculty Self-Appraisal Form - Print View</title>
+    <style>
+        /* Original styles unchanged, omitted here for brevity */
+        * { margin:0; padding:0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+            padding: 20px;
+            font-size: 12px;
+        }
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #000;
+        }
+        .header h1 {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        .header p {
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .faculty-info{
+            margin: 20px 0;
+            border: 1px solid #000;
+            padding: 15px;
+        }
+        .faculty-info table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .faculty-info td {
+            padding: 5px;
+        }
+        .section-title {
+            background: #e5e7eb;
+            padding: 10px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 20px;
+            border: 1px solid #000;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        .data-table th,
+        .data-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            font-size: 11px;
+        }
+        .data-table th {
+            background: #f3f4f6;
+            font-weight: bold;
+        }
+        .score-summary {
+            margin: 30px 0;
+            border: 2px solid #000;
+            padding: 15px;
+        }
+        .score-summary table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .score-summary th,
+        .score-summary td {
+            border: 1px solid #000;
+            padding: 10px;
+            text-align: center;
+        }
+        .signature-section {
+            margin-top: 40px;
+            page-break-inside: avoid;
+        }
+        .signature-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+        }
+        .signature-box {
+            width: 45%;
+            border-top: 1px solid #000;
+            padding-top: 10px;
+            text-align: center;
+        }
+        .btn-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .btn {
+            padding: 12px 30px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+        @media print {
+            .btn-container {
+                display: none;
+            }
+            body {
+                padding: 0;
+            }
+            .section-title {
+                page-break-after: avoid;
+            }
+            .data-table {
+                page-break-inside: avoid;
+            }
+        }
+        .grading-criteria {
+            margin: 20px 0;
+            border: 1px solid #000;
+            padding: 15px;
+        }
+        .grading-criteria table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .grading-criteria th,
+        .grading-criteria td {
+            border: 1px solid #000;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="btn-container">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Print Form</button>
+        <button class="btn btn-secondary" onclick="downloadPDF()">📄 Download PDF</button>
+        <button class="btn btn-secondary" onclick="window.location.href='faculty-dashboard.html'">← Back to Dashboard</button>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>FACULTY SELF-APPRAISAL FORM</h1>
+            <p><strong>Academic Year: 2024-2025</strong></p>
+            <p>SLRTCE - Information Technology Department</p>
+        </div>
+
+        <!-- Faculty Information -->
+        <div class="faculty-info">
+            <h3 style="margin-bottom: 10px;">Faculty Information</h3>
+            <table>
+                <tr>
+                    <td><strong>Name:</strong></td>
+                    <td id="facultyName">-</td>
+                    <td><strong>Employee ID:</strong></td>
+                    <td id="employeeId">-</td>
+                </tr>
+                <tr>
+                    <td><strong>Email:</strong></td>
+                    <td id="facultyEmail">-</td>
+                    <td><strong>Department:</strong></td>
+                    <td id="department">Information Technology</td>
+                </tr>
+                <tr>
+                    <td><strong>Designation:</strong></td>
+                    <td id="designation">-</td>
+                    <td><strong>Date of Joining:</strong></td>
+                    <td id="dateOfJoining">-</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- PART B: Departmental Responsibilities -->
+        <div class="section-title">PART B: DEPARTMENTAL RESPONSIBILITIES (Max Score: 100)</div>
+        <table class="data-table" id="partBTable">
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Sr.</th>
+                    <th style="width: 40%;">Activity</th>
+                    <th style="width: 20%;">Details</th>
+                    <th style="width: 15%;">Score Obtained</th>
+                    <th style="width: 10%;">Max Score</th>
+                </tr>
+            </thead>
+            <tbody id="partBBody">
+                <tr><td colspan="5" style="text-align: center;">No data available</td></tr>
+            </tbody>
+            <tfoot>
+                <tr style="font-weight: bold; background: #f3f4f6;">
+                    <td colspan="3">TOTAL (Part B)</td>
+                    <td id="partBTotal">0</td>
+                    <td>100</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <!-- PART C: Institutional Responsibilities -->
+        <div class="section-title">PART C: INSTITUTIONAL RESPONSIBILITIES (Max Score: 100)</div>
+        <table class="data-table" id="partCTable">
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Sr.</th>
+                    <th style="width: 40%;">Activity</th>
+                    <th style="width: 20%;">Details</th>
+                    <th style="width: 15%;">Score Obtained</th>
+                    <th style="width: 10%;">Max Score</th>
+                </tr>
+            </thead>
+            <tbody id="partCBody">
+                <tr><td colspan="5" style="text-align: center;">No data available</td></tr>
+            </tbody>
+            <tfoot>
+                <tr style="font-weight: bold; background: #f3f4f6;">
+                    <td colspan="3">TOTAL (Part C)</td>
+                    <td id="partCTotal">0</td>
+                    <td>100</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <!-- PART D: Research Activities -->
+        <div class="section-title">PART D: RESEARCH ACTIVITIES (Max Score: 100)</div>
+        <table class="data-table" id="partDTable">
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Sr.</th>
+                    <th style="width: 40%;">Activity</th>
+                    <th style="width: 20%;">Details</th>
+                    <th style="width: 15%;">Score Obtained</th>
+                    <th style="width: 10%;">Max Score</th>
+                </tr>
+            </thead>
+            <tbody id="partDBody">
+                <tr><td colspan="5" style="text-align: center;">No data available</td></tr>
+            </tbody>
+            <tfoot>
+                <tr style="font-weight: bold; background: #f3f4f6;">
+                    <td colspan="3">TOTAL (Part D)</td>
+                    <td id="partDTotal">0</td>
+                    <td>100</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <!-- PART E: Professional Development -->
+        <div class="section-title">PART E: PROFESSIONAL DEVELOPMENT ACTIVITIES (Max Score: 100)</div>
+        <table class="data-table" id="partETable">
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Sr.</th>
+                    <th style="width: 40%;">Activity</th>
+                    <th style="width: 20%;">Details</th>
+                    <th style="width: 15%;">Score Obtained</th>
+                    <th style="width: 10%;">Max Score</th>
+                </tr>
+            </thead>
+            <tbody id="partEBody">
+                <tr><td colspan="5" style="text-align: center;">No data available</td></tr>
+            </tbody>
+            <tfoot>
+                <tr style="font-weight: bold; background: #f3f4f6;">
+                    <td colspan="3">TOTAL (Part E)</td>
+                    <td id="partETotal">0</td>
+                    <td>100</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <!-- Overall Score Summary -->
+        <div class="score-summary">
+            <h3 style="margin-bottom: 15px; text-align: center;">OVERALL SCORE SUMMARY</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sr. No</th>
+                        <th>Section</th>
+                        <th>Max Score</th>
+                        <th>Score Obtained</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Departmental Responsibilities</td>
+                        <td>100</td>
+                        <td id="summaryPartB">0</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Institutional Responsibilities</td>
+                        <td>100</td>
+                        <td id="summaryPartC">0</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Research Activities</td>
+                        <td>100</td>
+                        <td id="summaryPartD">0</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Professional Development</td>
+                        <td>100</td>
+                        <td id="summaryPartE">0</td>
+                    </tr>
+                    <tr style="font-weight: bold; background: #e5e7eb; font-size: 14px;">
+                        <td colspan="2">GRAND TOTAL</td>
+                        <td>400</td>
+                        <td id="grandTotal">0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Grading Criteria -->
+        <div class="grading-criteria">
+            <h3>Grading Criteria</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Grade</th>
+                        <th>Score Range</th>
+                        <th>Performance Level</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>251 & Above</td>
+                        <td>Excellent</td>
+                        <td>** If Departmental responsibilities are &lt;75 then institutional responsibilities should be &gt;25</td>
+                    </tr>
+                    <tr>
+                        <td>201 - 250</td>
+                        <td>Very Good</td>
+                        <td>Minimum Score Requirements:</td>
+                    </tr>
+                    <tr>
+                        <td>161-200</td>
+                        <td>Good</td>
+                        <td>Departmental Responsibilities - 75</td>
+                    </tr>
+                    <tr>
+                        <td>121- 160</td>
+                        <td>Satisfactory</td>
+                        <td>Institutional Responsibilities - 25</td>
+                    </tr>
+                    <tr>
+                        <td>Below 120</td>
+                        <td>Unsatisfactory</td>
+                        <td>Research Activities - 20</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Signature Section -->
+        <div class="signature-section">
+            <h3 style="margin-bottom: 20px;">Verification and Approval</h3>
+            
+            <div class="signature-row">
+                <div class="signature-box">
+                    <div style="margin-bottom: 60px;"></div>
+                    <strong>Faculty Signature</strong><br>
+                    Date: ______________
+                </div>
+                <div class="signature-box">
+                    <div style="margin-bottom: 60px;"></div>
+                    <strong>HOD Signature</strong><br>
+                    Date: ______________
+                </div>
+            </div>
+
+            <div class="signature-row">
+                <div class="signature-box">
+                    <div style="margin-bottom: 60px;"></div>
+                    <strong>Vice Principal / IQAC Coordinator</strong><br>
+                    Date: ______________
+                </div>
+                <div class="signature-box">
+                    <div style="margin-bottom: 60px;"></div>
+                    <strong>Principal Signature</strong><br>
+                    Date: ______________
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        const API_BASE = '/api';       
+        let authToken = null;
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            const userData = JSON.parse(localStorage.getItem('facultyUser') || 'null');
+            if (!userData || !userData.token) {
+                alert('Please login first');
+                window.location.href = 'login.html';
+                return;
+            }
+            authToken = userData.token;
+            await loadAllData();
+        });
+
+        async function loadAllData() {
+            try {
+                const response = await fetch(`${API_BASE}/user/me`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (!response.ok) throw new Error('Failed to load data');
+
+                const data = await response.json();
+                const user = data.user;
+
+                // Load faculty info
+                document.getElementById('facultyName').textContent = user.name || '-';
+                document.getElementById('employeeId').textContent = user.employeeId || '-';
+                document.getElementById('facultyEmail').textContent = user.email || '-';
+                document.getElementById('designation').textContent = user.designation || '-';
+                document.getElementById('dateOfJoining').textContent = user.dateOfJoining ? new Date(user.dateOfJoining).toLocaleDateString() : '-';
+
+                // Load Part B
+                if (user.partB) {
+                    loadPartB(user.partB);
+                }
+
+                // Load Part C
+                if (user.partC) {
+                    loadPartC(user.partC);
+                }
+
+                // Load Part D
+                if (user.partD) {
+                    loadPartD(user.partD);
+                }
+
+                // Load Part E
+                if (user.partE) {
+                    loadPartE(user.partE);
+                }
+
+                // Calculate grand total
+                calculateGrandTotal();
+
+            } catch (error) {
+                console.error('Error loading data:', error);
+                alert('Failed to load appraisal data');
+            }
+        }
+
+        function loadPartB(partB) {
+            const tbody = document.getElementById('partBBody');
+            tbody.innerHTML = '';
+            let total = 0;
+
+            if (partB.responsibilities && partB.responsibilities.length > 0) {
+                partB.responsibilities.forEach((resp, index) => {
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${resp.activity || '-'}</td>
+                        <td>${resp.details || '-'}</td>
+                        <td>${resp.score || 0}</td>
+                        <td>30</td>
+                    `;
+                    total += resp.score || 0;
+                });
+            }
+
+            if (partB.lectures) {
+                const eng1 = partB.lectures.engagement1 || 0;
+                const eng2 = partB.lectures.engagement2 || 0;
+                const maxScore = Math.max(eng1, eng2);
+                
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${tbody.rows.length}</td>
+                    <td>Percentage of Lectures/Practicals</td>
+                    <td>${partB.lectures.course1 || '-'} / ${partB.lectures.course2 || '-'}</td>
+                    <td>${maxScore}</td>
+                    <td>40</td>
+                `;
+                total += maxScore;
+            }
+
+            document.getElementById('partBTotal').textContent = total;
+            document.getElementById('summaryPartB').textContent = total;
+        }
+
+        function loadPartC(partC) {
+            const tbody = document.getElementById('partCBody');
+            tbody.innerHTML = '';
+            let total = 0;
+
+            if (partC.responsibilities && partC.responsibilities.length > 0) {
+                partC.responsibilities.forEach((resp, index) => {
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${resp.activity || '-'}</td>
+                        <td>${resp.details || '-'}</td>
+                        <td>${resp.score || 0}</td>
+                        <td>50</td>
+                    `;
+                    total += resp.score || 0;
+                });
+            }
+
+            if (partC.fixedActivities) {
+                const activities = [
+                    { name: 'IQAC members', data: partC.fixedActivities.iqac, max: 20 },
+                    { name: 'Committee members', data: partC.fixedActivities.committee, max: 10 },
+                    { name: 'Examination duties', data: partC.fixedActivities.exam, max: 10 },
+                    { name: 'BOS Member', data: partC.fixedActivities.bos, max: 10 }
+                ];
+
+                activities.forEach((activity) => {
+                    if (activity.data && activity.data.score) {
+                        const row = tbody.insertRow();
+                        row.innerHTML = `
+                            <td>${tbody.rows.length}</td>
+                            <td>${activity.name}</td>
+                            <td>${activity.data.details || '-'}</td>
+                            <td>${activity.data.score || 0}</td>
+                            <td>${activity.max}</td>
+                        `;
+                        total += activity.data.score || 0;
+                    }
+                });
+            }
+
+            document.getElementById('partCTotal').textContent = total;
+            document.getElementById('summaryPartC').textContent = total;
+        }
+
+        function loadPartD(partD) {
+            const tbody = document.getElementById('partDBody');
+            tbody.innerHTML = '';
+            let total = 0;
+
+            if (partD.papers && partD.papers.length > 0) {
+                partD.papers.forEach((paper, index) => {
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>Research Paper: ${paper.title || '-'}</td>
+                        <td>${paper.details || '-'}</td>
+                        <td>${paper.score || 0}</td>
+                        <td>10</td>
+                    `;
+                    total += paper.score || 0;
+                });
+            }
+
+            if (partD.publications) {
+                Object.keys(partD.publications).forEach(key => {
+                    const pub = partD.publications[key];
+                    if (pub && pub.score) {
+                        const row = tbody.insertRow();
+                        row.innerHTML = `
+                            <td>${tbody.rows.length}</td>
+                            <td>Publication: ${key}</td>
+                            <td>${pub.details || '-'}</td>
+                            <td>${pub.score || 0}</td>
+                            <td>10</td>
+                        `;
+                        total += pub.score || 0;
+                    }
+                });
+            }
+
+            document.getElementById('partDTotal').textContent = total;
+            document.getElementById('summaryPartD').textContent = total;
+        }
+
+        function loadPartE(partE) {
+            const tbody = document.getElementById('partEBody');
+            tbody.innerHTML = '';
+            let total = 0;
+
+            if (partE.invitedLectures) {
+                Object.keys(partE.invitedLectures).forEach(key => {
+                    const lecture = partE.invitedLectures[key];
+                    if (lecture && lecture.score) {
+                        const row = tbody.insertRow();
+                        row.innerHTML = `
+                            <td>${tbody.rows.length}</td>
+                            <td>Invited Lecture: ${key}</td>
+                            <td>${lecture.details || '-'}</td>
+                            <td>${lecture.score || 0}</td>
+                            <td>10</td>
+                        `;
+                        total += lecture.score || 0;
+                    }
+                });
+            }
+
+            document.getElementById('partETotal').textContent = total;
+            document.getElementById('summaryPartE').textContent = total;
+        }
+
+        function calculateGrandTotal() {
+            const partB = parseInt(document.getElementById('summaryPartB').textContent) || 0;
+            const partC = parseInt(document.getElementById('summaryPartC').textContent) || 0;
+            const partD = parseInt(document.getElementById('summaryPartD').textContent) || 0;
+            const partE = parseInt(document.getElementById('summaryPartE').textContent) || 0;
+            
+            const grandTotal = partB + partC + partD + partE;
+            document.getElementById('grandTotal').textContent = grandTotal;
+        }
+
+        function downloadPDF() {
+            const element = document.querySelector('.container');
+            const opt = {
+                margin: 10,
+                filename: 'Faculty_Self_Appraisal_Form.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+</html>

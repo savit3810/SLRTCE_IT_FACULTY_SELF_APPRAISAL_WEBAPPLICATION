@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Faculty Dashboard - Self-Appraisal System</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f5f5f5;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .navbar-user {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-logout {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid white;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .welcome-section h1 {
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: #6b7280;
+        }
+
+        /* Score Cards */
+        .score-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .score-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 4px solid;
+        }
+
+        .score-card.departmental {
+            border-left-color: #3b82f6;
+        }
+
+        .score-card.institutional {
+            border-left-color: #10b981;
+        }
+
+        .score-card.research {
+            border-left-color: #f59e0b;
+        }
+
+        .score-card.total {
+            border-left-color: #8b5cf6;
+        }
+
+        .score-card h3 {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 10px;
+        }
+
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .score-max {
+            color: #9ca3af;
+            font-size: 1rem;
+        }
+
+        /* Form Sections */
+        .form-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .form-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-card h3 {
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+
+        .form-card p {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .form-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .status-complete {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* Analytics Section */
+        .analytics-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .analytics-section h2 {
+            color: #1f2937;
+            margin-bottom: 20px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 800px;
+            width: 90%;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .close:hover {
+            color: #1f2937;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .status-draft {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .status-submitted {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-brand">Faculty Self-Appraisal</div>
+        <div class="navbar-user">
+            <div class="notification-icon" onclick="toggleNotifications()">
+                🔔
+                <span class="notification-badge" id="notificationBadge">0</span>
+            </div>
+            <span id="userName">Loading...</span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1 id="welcomeText">Welcome, Faculty!</h1>
+            <p>Complete your annual self-appraisal form for Academic Year 2024-2025</p>
+            <span class="status-badge" id="formStatus">Status: Draft</span>
+        </div>
+
+        <!-- Score Cards -->
+        <div class="score-cards">
+            <div class="score-card departmental">
+                <h3>Departmental Responsibilities</h3>
+                <div class="score-value" id="scoreDepart">0<span class="score-max">/100</span></div>
+            </div>
+            <div class="score-card institutional">
+                <h3>Institutional Responsibilities</h3>
+                <div class="score-value" id="scoreInst">0<span class="score-max">/100</span></div>
+            </div>
+            <div class="score-card research">
+                <h3>Research Activities</h3>
+                <div class="score-value" id="scoreResearch">0<span class="score-max">/100</span></div>
+            </div>
+            <div class="score-card total">
+                <h3>Total Score</h3>
+                <div class="score-value" id="scoreTotal">0<span class="score-max">/300</span></div>
+            </div>
+        </div>
+
+        <!-- Form Sections -->
+        <div class="form-sections">
+            <div class="form-card" onclick="openFormB()">
+                <h3>📋 Part B</h3>
+                <p>Departmental Responsibilities</p>
+                <span class="form-status status-pending" id="statusB">Pending</span>
+            </div>
+            <div class="form-card" onclick="openFormC()">
+                <h3>🏛️ Part C</h3>
+                <p>Institutional Responsibilities</p>
+                <span class="form-status status-pending" id="statusC">Pending</span>
+            </div>
+            <div class="form-card" onclick="openFormD()">
+                <h3>🔬 Part D</h3>
+                <p>Research Activities (Papers & Publications)</p>
+                <span class="form-status status-pending" id="statusD">Pending</span>
+            </div>
+            <div class="form-card" onclick="openFormE()">
+                <h3>🎓 Part E</h3>
+                <p>Additional Research Activities</p>
+                <span class="form-status status-pending" id="statusE">Pending</span>
+            </div>
+            <div class="form-card" onclick="openFormF()">
+                <h3>📊 Part F</h3>
+                <p>Final Disclosure & Summary</p>
+                <span class="form-status status-pending" id="statusF">Pending</span>
+            </div>
+            <div class="form-card" onclick="openExtraInfo()">
+                <h3>📝 Extra Information</h3>
+                <p>Other Relevant Contributions</p>
+                <span class="form-status status-pending" id="statusExtra">Pending</span>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="submitToHOD()" id="submitBtn">Submit to HOD</button>
+            <button class="btn btn-success" onclick="generatePDF()" id="pdfBtn" style="display:none;">Download PDF</button>
+            <button class="btn btn-secondary" onclick="viewAnalytics()">View Analytics</button>
+        </div>
+
+        <!-- Analytics Section -->
+        <div class="analytics-section" id="analyticsSection" style="display:none;">
+            <h2>Performance Comparison</h2>
+            <canvas id="comparisonChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Modal for Form B -->
+    <div id="modalFormB" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Part B: Departmental Responsibilities</h2>
+                <span class="close" onclick="closeModal('modalFormB')">&times;</span>
+            </div>
+            <div id="alertB" class="alert" style="display:none;"></div>
+            <form id="formPartB">
+                <div class="form-group">
+                    <label><input type="checkbox" id="hod" value="30"> HOD (30 points)</label>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="dqac" value="30"> DQAC (30 points)</label>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="itsa" value="30"> ITSA Chairman (30 points)</label>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="domain" value="30"> Domain Incharge for Data Analytics (30 points)</label>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="nba" value="30"> NBA Criteria 06 Incharge (30 points)</label>
+                </div>
+                <div class="form-group">
+                    <label>Percentage of Lectures/Practicals Engaged:</label>
+                    <select id="lecturePercent">
+                        <option value="0">Select</option>
+                        <option value="40">30+ Lectures (40 points)</option>
+                        <option value="0">Below 30 Lectures (0 points)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Part B</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Similar modals would be created for Parts C, D, E, F, Extra Info -->
+    <!-- For brevity, only the structure for Part B is shown -->
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';  // Backend API base URL
+        let currentUser = null;
+        let authToken = null;
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            const userData = JSON.parse(localStorage.getItem('facultyUser') || 'null');
+            if (!userData || !userData.token) {
+                window.location.href = 'login.html';  // Frontend login page
+                return;
+            }
+            authToken = userData.token;
+            await loadUserData();
+        });
+
+        async function loadUserData() {
+            try {
+                const response = await fetch(`${API_BASE}/user/me`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                if (!response.ok) throw new Error('Failed to load user data');
+                const data = await response.json();
+                currentUser = data.user;
+
+                // Cache user profile to improve subsequent loads
+                try { localStorage.setItem('facultyUserProfile', JSON.stringify(currentUser)); } catch {}
+
+                document.getElementById('userName').textContent = currentUser.partA.facultyName;
+                document.getElementById('welcomeText').textContent = `Welcome, ${currentUser.partA.facultyName}!`;
+
+                updateScores();
+                updateFormStatus();
+                loadNotifications();
+            } catch (error) {
+                console.error('Error loading user data:', error);
+                // Fallback to cached profile if available
+                const cached = localStorage.getItem('facultyUserProfile');
+                if (cached) {
+                    currentUser = JSON.parse(cached);
+                    updateScores();
+                    updateFormStatus();
+                } else {
+                    logout();
+                }
+            }
+        }
+
+        function updateScores() {
+            const scores = currentUser.scores || {};
+            document.getElementById('scoreDepart').innerHTML = `${scores.departmental || 0}<span class="score-max">/100</span>`;
+            document.getElementById('scoreInst').innerHTML = `${scores.institutional || 0}<span class="score-max">/100</span>`;
+            document.getElementById('scoreResearch').innerHTML = `${scores.research || 0}<span class="score-max">/100</span>`;
+            document.getElementById('scoreTotal').innerHTML = `${scores.total || 0}<span class="score-max">/300</span>`;
+        }
+
+        function updateFormStatus() {
+            const statusBadge = document.getElementById('formStatus');
+            const status = currentUser.status || 'draft';
+            statusBadge.className = `status-badge status-${status}`;
+            statusBadge.textContent = `Status: ${status.charAt(0).toUpperCase() + status.slice(1)}`;
+
+            if (status === 'approved') {
+                document.getElementById('pdfBtn').style.display = 'inline-block';
+                document.getElementById('submitBtn').style.display = 'none';
+            }
+        }
+
+        function openFormB() {
+            window.location.href = 'form-part-b.html';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        document.getElementById('formPartB').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const lectureValRaw = document.getElementById('lecturePercent').value;
+            const lecturePct = Number.isFinite(parseInt(lectureValRaw)) ? parseInt(lectureValRaw) : 0;
+            const itsa = document.getElementById('itsa').checked ? 30 : 0;
+            const domain = document.getElementById('domain').checked ? 30 : 0;
+            const nba = document.getElementById('nba').checked ? 30 : 0;
+            const lectureScore = Math.max(0, Math.min(10, Math.round(lecturePct / 10)));
+
+            const formData = {
+                hod: document.getElementById('hod').checked,
+                dqac: document.getElementById('dqac').checked,
+                itsa_chairman: itsa,
+                domain_incharge: domain,
+                nba_criteria: nba,
+                lecture_percentage: lecturePct,
+                totalScore: itsa + domain + nba + lectureScore
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/forms/part-b`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert('alertB', data.message, 'success');
+                    setTimeout(() => {
+                        closeModal('modalFormB');
+                        loadUserData();
+                    }, 1500);
+                } else {
+                    showAlert('alertB', data.message, 'error');
+                }
+            } catch (error) {
+                showAlert('alertB', 'Error saving form', 'error');
+            }
+        });
+
+        async function submitToHOD() {
+            if (!confirm('Are you sure you want to submit your form to HOD? You cannot edit after submission.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/forms/submit-to-hod`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Form submitted successfully to HOD!');
+                    loadUserData();
+                } else {
+                    alert(data.message || 'Submission failed');
+                }
+            } catch (error) {
+                alert('Error submitting form');
+            }
+        }
+
+        async function viewAnalytics() {
+            const section = document.getElementById('analyticsSection');
+            section.style.display = section.style.display === 'none' ? 'block' : 'none';
+
+            if (section.style.display === 'block') {
+                try {
+                    const response = await fetch(`${API_BASE}/analytics/comparison`, {
+                        headers: {
+                            'Authorization': `Bearer ${authToken}`
+                        }
+                    });
+                    const data = await response.json();
+                    renderChart(data);
+                } catch (error) {
+                    console.error('Error loading analytics:', error);
+                }
+            }
+        }
+
+        function renderChart(data) {
+            const ctx = document.getElementById('comparisonChart').getContext('2d');
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Departmental', 'Institutional', 'Research'],
+                    datasets: [{
+                        label: 'Your Score',
+                        data: [
+                            currentUser.scores.departmental || 0,
+                            currentUser.scores.institutional || 0,
+                            currentUser.scores.research || 0
+                        ],
+                        backgroundColor: '#667eea'
+                    }, {
+                        label: 'Department Average',
+                        data: [
+                            data.averages.departmental,
+                            data.averages.institutional,
+                            data.averages.research
+                        ],
+                        backgroundColor: '#10b981'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        async function loadNotifications() {
+            try {
+                const response = await fetch(`${API_BASE}/notifications`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                const data = await response.json();
+                const unreadCount = data.notifications.filter(n => !n.read).length;
+                document.getElementById('notificationBadge').textContent = unreadCount;
+            } catch (error) {
+                console.error('Error loading notifications:', error);
+            }
+        }
+
+        function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            doc.setFontSize(16);
+            doc.text('Faculty Self-Appraisal Form', 20, 20);
+            doc.setFontSize(12);
+            doc.text(`Faculty Name: ${currentUser.partA.facultyName}`, 20, 35);
+            doc.text(`Department: ${currentUser.partA.department}`, 20, 45);
+            doc.text(`Designation: ${currentUser.partA.designation}`, 20, 55);
+            doc.text('Scores:', 20, 70);
+            doc.text(`Departmental: ${currentUser.scores.departmental}/100`, 30, 80);
+            doc.text(`Institutional: ${currentUser.scores.institutional}/100`, 30, 90);
+            doc.text(`Research: ${currentUser.scores.research}/100`, 30, 100);
+            doc.text(`Total: ${currentUser.scores.total}/300`, 30, 110);
+
+            doc.save('faculty-appraisal.pdf');
+        }
+
+        function showAlert(elementId, message, type) {
+            const alert = document.getElementById(elementId);
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alert.style.display = 'block';
+        }
+
+        function logout() {
+            localStorage.removeItem('facultyUser');
+            window.location.href = 'login.html';
+        }
+
+        function toggleNotifications() {
+            alert('Notifications panel - to be implemented');
+        }
+
+        // Navigate to standalone pages for forms C–F and Extra Info
+        function openFormC() { window.location.href = 'form-part-c.html'; }
+        function openFormD() { window.location.href = 'form-part-d.html'; }
+        function openFormE() { window.location.href = 'form-part-e.html'; }
+        function openFormF() { window.location.href = 'form-part-f.html'; }
+        function openExtraInfo() { window.location.href = 'print-appraisal-form.html'; }
+    </script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Part B - Departmental Responsibilities</title>
+    <style>
+        /* Your full existing CSS here */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            margin: 10px 0;
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            margin: 5px 0;
+        }
+
+        .max-score-display {
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 10px;
+            background: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .weightage-box {
+            background: #f9fafb;
+            border: 1px solid #000;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .weightage-box h4 {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .weightage-box ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .form-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .form-table th,
+        .form-table td {
+            border: 1px solid #000;
+            padding: 10px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .form-table th {
+            background: #e5e7eb;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .form-table input[type="text"],
+        .form-table input[type="number"],
+        .form-table select,
+        .form-table input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .signature-box {
+            min-height: 50px;
+            border: 1px dashed #999;
+            padding: 5px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .btn-add {
+            background: #10b981;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .btn-remove {
+            background: #ef4444;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .file-info {
+            font-size: 0.8rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            .btn-container, .btn-add, .btn-remove {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>PART B</h1>
+            <p><strong>Methodology for College Teachers for calculating Academic/Research Score A.Y.2024-2025</strong></p>
+            <p style="font-size: 0.85rem; margin-top: 10px;">
+                The activities mentioned in the criterion are indicative. The Principal / Director / HOD may add or 
+                remove some of the activities at the department and institute level as per the requirements of the institute.
+            </p>
+        </div>
+
+        <div id="alertBox" class="alert"></div>
+
+        <div class="max-score-display">
+            Departmental Responsibilities - Max Score: 100
+        </div>
+
+        <form id="formPartB">
+            <div class="weightage-box">
+                <h4>* Weightage and Rubrics:</h4>
+                <ul>
+                    <li>Assigned by HOD with relevant document.</li>
+                    <li>The faculty in charge at the institute level cannot claim points for the same responsibility at the department level.</li>
+                    <li>No separate points for NAAC and NBA criteria in charge.</li>
+                    <li>For both types of accreditations, the points can be claimed only once.</li>
+                </ul>
+            </div>
+
+            <h3 style="margin: 20px 0 10px 0;">Departmental Responsibilities</h3>
+
+            <table class="form-table" id="departmentalTable">
+                <thead>
+                    <tr>
+                        <th style="width: 6%;">Sr. No</th>
+                        <th style="width: 20%;">Academic /Institutional/Research Activities</th>
+                        <th style="width: 7%;">Count of Activity</th>
+                        <th style="width: 13%;">Details of Activity</th>
+                        <th style="width: 7%;">Score obtained</th>
+                        <th style="width: 7%;">Max score</th>
+                        <th style="width: 10%;">Upload Proof</th>
+                        <th style="width: 10%;">Verified and signed</th>
+                        <th style="width: 10%;">Signature</th>
+                        <th style="width: 5%;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="responsibilitiesBody">
+                    <!-- Dynamic rows will be added here -->
+                </tbody>
+            </table>
+
+            <button type="button" class="btn-add" onclick="addResponsibilityRow()">+ Add Row</button>
+
+            <h3 style="margin: 30px 0 10px 0;">b. Percentage of Lectures / Practical's/Tutorials Actually Engaged</h3>
+
+            <div class="weightage-box">
+                <h4>* Weightage and Rubrics:</h4>
+                <ul>
+                    <li>30 Lectures: 40 points</li>
+                    <li>10 Practicals: (included above)</li>
+                </ul>
+            </div>
+
+            <table class="form-table">
+                <thead>
+                    <tr>
+                        <th style="width: 6%;">Sr. No</th>
+                        <th style="width: 20%;">Activity</th>
+                        <th style="width: 13%;">Course/Subject</th>
+                        <th style="width: 13%;">Details</th>
+                        <th style="width: 7%;">Score obtained</th>
+                        <th style="width: 7%;">Max score</th>
+                        <th style="width: 10%;">Upload Proof</th>
+                        <th style="width: 10%;">Verified and signed</th>
+                        <th style="width: 10%;">Signature</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align: center;">b</td>
+                        <td>Percentage of Lectures / Practical's/Tutorials actually engaged</td>
+                        <td><input type="text" id="course1" placeholder="e.g., DMBI"></td>
+                        <td>
+                            <select id="engagement1" onchange="calculateScore()">
+                                <option value="0">Select engagement</option>
+                                <option value="40">30 Lectures (40 points)</option>
+                                <option value="40">10 Practicals (40 points)</option>
+                                <option value="0">Below threshold (0 points)</option>
+                            </select>
+                        </td>
+                        <td style="text-align: center;" id="score1">0</td>
+                        <td style="text-align: center;">40</td>
+                        <td><input type="file" id="course1_proof" accept=".pdf,.jpg,.png"><div class="file-info">(Optional)</div></td>
+                        <td><div class="signature-box">HOD</div></td>
+                        <td><div class="signature-box"></div></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td><input type="text" id="course2" placeholder="e.g., BIL"></td>
+                        <td>
+                            <select id="engagement2" onchange="calculateScore()">
+                                <option value="0">Select engagement</option>
+                                <option value="40">30 Lectures (40 points)</option>
+                                <option value="40">10 Practicals (40 points)</option>
+                                <option value="0">Below threshold (0 points)</option>
+                            </select>
+                        </td>
+                        <td style="text-align: center;" id="score2">0</td>
+                        <td style="text-align: center;">40</td>
+                        <td><input type="file" id="course2_proof" accept=".pdf,.jpg,.png"><div class="file-info">(Optional)</div></td>
+                        <td><div class="signature-box"></div></td>
+                        <td><div class="signature-box"></div></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="btn-container">
+                <button type="submit" class="btn btn-primary">Save Part B</button>
+                <button type="button" class="btn btn-secondary" onclick="window.print()">Print Form</button>
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='faculty-dashboard.html'">Back to Dashboard</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        let authToken = null;
+        let rowCounter = 0;
+        let responsibilities = [];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const userData = JSON.parse(localStorage.getItem('facultyUser') || 'null');
+            if (!userData || !userData.token) {
+                alert('Please login first');
+                window.location.href = '/login.html';
+                return;
+            }
+            authToken = userData.token;
+            loadExistingData();
+        });
+
+        function addResponsibilityRow() {
+            rowCounter++;
+            const tbody = document.getElementById('responsibilitiesBody');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td style="text-align: center;">${String.fromCharCode(96 + rowCounter)}</td>
+                <td><input type="text" data-row="${rowCounter}" data-field="activity" placeholder="e.g., HOD, DQAC, ITSA Chairman"></td>
+                <td><input type="number" data-row="${rowCounter}" data-field="count" value="01" min="0" style="text-align: center; width: 60px;"></td>
+                <td><input type="text" data-row="${rowCounter}" data-field="details" placeholder="Enter details"></td>
+                <td><input type="number" data-row="${rowCounter}" data-field="score" min="0" max="100" placeholder="0" style="text-align: center;" onchange="calculateScore()"></td>
+                <td style="text-align: center;">30</td>
+                <td><input type="file" data-row="${rowCounter}" accept=".pdf,.jpg,.png"><div class="file-info">(Optional)</div></td>
+                <td><div class="signature-box">HOD</div></td>
+                <td><div class="signature-box"></div></td>
+                <td style="text-align: center;"><button type="button" class="btn-remove" onclick="removeRow(this)">×</button></td>
+            `;
+            tbody.appendChild(row);
+            responsibilities.push({
+                activity: '',
+                count: '01',
+                details: '',
+                score: 0
+            });
+        }
+
+        function removeRow(button) {
+            button.closest('tr').remove();
+            rowCounter--;
+            calculateScore();
+        }
+
+        function calculateScore() {
+            let totalScore = 0;
+
+            // Calculate from departmental responsibilities table
+            const inputs = document.querySelectorAll('#responsibilitiesBody input[data-field="score"]');
+            inputs.forEach(input => {
+                totalScore += parseInt(input.value) || 0;
+            });
+
+            // Calculate from lecture engagement
+            const engagement1 = parseInt(document.getElementById('engagement1').value) || 0;
+            const engagement2 = parseInt(document.getElementById('engagement2').value) || 0;
+
+            document.getElementById('score1').textContent = engagement1;
+            document.getElementById('score2').textContent = engagement2;
+
+            totalScore += Math.max(engagement1, engagement2); // Take max of two courses
+
+            // Cap at 100
+            totalScore = Math.min(totalScore, 100);
+
+            return totalScore;
+        }
+
+        async function loadExistingData() {
+            try {
+                const response = await fetch(`${API_BASE}/user/me`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                if (!response.ok) throw new Error('Failed to load data');
+
+                const data = await response.json();
+                const partB = data.user.partB || {};
+
+                // Load departmental responsibilities
+                if (partB.responsibilities && partB.responsibilities.length > 0) {
+                    partB.responsibilities.forEach(() => {
+                        addResponsibilityRow();
+                    });
+
+                    // Populate data
+                    partB.responsibilities.forEach((resp, index) => {
+                        const inputs = document.querySelectorAll(`input[data-row="${index + 1}"]`);
+                        inputs.forEach(input => {
+                            const field = input.getAttribute('data-field');
+                            if (resp[field]) {
+                                input.value = resp[field];
+                            }
+                        });
+                    });
+                }
+
+                // Load lecture data
+                if (partB.lectures) {
+                    if (partB.lectures.course1) document.getElementById('course1').value = partB.lectures.course1;
+                    if (partB.lectures.engagement1) document.getElementById('engagement1').value = partB.lectures.engagement1;
+                    if (partB.lectures.course2) document.getElementById('course2').value = partB.lectures.course2;
+                    if (partB.lectures.engagement2) document.getElementById('engagement2').value = partB.lectures.engagement2;
+                }
+
+                calculateScore();
+            } catch (error) {
+                console.error('Error loading existing data:', error);
+            }
+        }
+
+        document.getElementById('formPartB').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Collect departmental responsibilities data
+            const responsibilitiesData = [];
+            const rows = document.querySelectorAll('#responsibilitiesBody tr');
+            rows.forEach(row => {
+                const inputs = row.querySelectorAll('input');
+                if (inputs.length > 0) {
+                    responsibilitiesData.push({
+                        activity: inputs[0].value,
+                        count: inputs[1].value,
+                        details: inputs[2].value,
+                        score: parseInt(inputs[3].value) || 0
+                    });
+                }
+            });
+
+            const formData = {
+                responsibilities: responsibilitiesData,
+                lectures: {
+                    course1: document.getElementById('course1').value,
+                    engagement1: parseInt(document.getElementById('engagement1').value) || 0,
+                    course2: document.getElementById('course2').value,
+                    engagement2: parseInt(document.getElementById('engagement2').value) || 0
+                },
+                totalScore: calculateScore()
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/forms/part-b`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert('Part B saved successfully! Score: ' + formData.totalScore + '/100', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/faculty-dashboard.html';
+                    }, 2000);
+                } else {
+                    showAlert(data.message || 'Failed to save Part B', 'error');
+                }
+            } catch (error) {
+                showAlert('Network error. Please ensure backend is running.', 'error');
+                console.error('Error:', error);
+            }
+        });
+
+        function showAlert(message, type) {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.textContent = message;
+            alertBox.className = `alert alert-${type}`;
+            alertBox.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (type === 'success') {
+                setTimeout(() => {
+                    alertBox.style.display = 'none';
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
